@@ -33,18 +33,30 @@ python -m http.server 8771 --directory kodomo-medical
 
 ---
 
-## 公開版
+## 公開先
 
-claude.ai のアーティファクトとして公開しています。
+### 🌐 GitHub Pages（こちらを配ってください）
+
+**https://cerisierroom2020-ux.github.io/kodomo-karada-sign/**
+
+ログイン不要で誰でも開けます。印刷もコピーも制限なく使えるので、現場で配るならこのURLです。
+スマートフォンでも開けるので、送迎車や外出先からでも引けます。
+
+更新のしかた：
+
+```powershell
+git add -A; git commit -m "内容を更新"; git push
+```
+
+push すると1〜2分で反映されます。
+
+### claude.ai アーティファクト
 
 **https://claude.ai/artifact/TX7vn7uR9bhmpMuPYaBh7L**
 
-公開版は埋め込み表示で動くため、次の2点だけローカル版と挙動が違います。
-
-- **印刷ボタンが効かないことがあります**。その場合はブラウザのメニュー（`Ctrl`＋`P`）から印刷するか、「文面をコピー」をお使いください
-- 削除の確認は、ブラウザ標準のダイアログではなくページ内のダイアログで出ます
-
-中身はローカルの `index.html` と同じです。データを直したら、同じファイルを再公開すれば反映されます。
+同じ中身ですが、埋め込み表示で動くため **印刷ボタンが効かないことがあります**
+（その場合は `Ctrl`＋`P`、または「文面をコピー」をお使いください）。
+共有メニューで「リンクを知っている全員」に切り替えないと、自分以外は開けません。
 
 ---
 
@@ -97,8 +109,9 @@ claude.ai のアーティファクトとして公開しています。
 ## ファイル構成
 
 ```
-kodomo-medical/
+kodomo-medical/          （GitHub: cerisierroom2020-ux/kodomo-karada-sign）
 ├ index.html            アプリ画面
+├ .nojekyll             GitHub Pages 用（Jekyll処理を外す）
 ├ style.css             見た目
 ├ app.js                ロジック（検索・スコアリング・記録）
 ├ data-conditions.js    疾患・状態 58件
