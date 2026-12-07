@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>こども からだサイン ナビ｜児発・放デイ職員のための医療情報</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="head-in">
+    <div class="logo">
+      <span class="mk">🩺</span>
+      <span>こども からだサイン ナビ
+        <small>児童発達支援・放課後等デイサービスの職員のために</small>
+      </span>
+    </div>
+    <button class="sos" id="sosBtn">🚨 緊急サイン</button>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist">
+    <button role="tab" data-t="sign"  aria-selected="true">サインから探す</button>
+    <button role="tab" data-t="cond"  aria-selected="false">病気を調べる</button>
+    <button role="tab" data-t="emer"  aria-selected="false">緊急対応</button>
+    <button role="tab" data-t="poster" aria-selected="false">壁貼りシート</button>
+    <button role="tab" data-t="basic" aria-selected="false">基礎知識</button>
+    <button role="tab" data-t="rec"   aria-selected="false">観察記録</button>
+  </nav>
+</header>
+
+<div class="wrap">
+
+  <!-- ============== サインから探す ============== -->
+  <section id="v-sign">
+    <div class="notice">
+      <b>このアプリは診断をするものではありません。</b>
+      気づいたサインから「どんな状態が考えられるか」「どこを確認し、どう動くか」を整理するための、職員向けの参考資料です。
+      表示される候補は可能性の整理であって診断ではありません。判断に迷ったら、低いほうではなく<b>高いほうに合わせて</b>ください。
+      最終的な判断は必ず、保護者・かかりつけ医・主治医の指示によります（小児救急電話相談 <b>#8000</b>／救急安心センター <b>#7119</b>）。
+    </div>
+
+    <div class="cols">
+      <div>
+        <div class="panel pad">
+          <h2 class="sec">気づいた様子にチェックを入れてください</h2>
+          <p class="lead">言葉で訴えない子ほど、不調は「ふるまい」に出ます。まずは一番上のグループから。</p>
+          <div class="bar-row">
+            <div class="find"><input type="search" id="signFind" placeholder="サインを検索（例：耳、吐く、顔色）"></div>
+            <button class="chip" id="signClear">選択をすべて解除</button>
+          </div>
+          <div id="signList"></div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="panel pad">
+          <h2 class="sec">考えられる状態</h2>
+          <p class="lead" id="pickCount">サインを選ぶと、ここに候補が並びます。</p>
+          <div class="picked" id="picked"></div>
+          <div id="redZone"></div>
+          <div id="results"><div class="empty">左のリストから、気づいた様子を<br>いくつか選んでください。<br><br>2〜3個選ぶと絞り込みやすくなります。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 病気を調べる ============== -->
+  <section id="v-cond" hidden>
+    <div class="panel pad">
+      <h2 class="sec">病気・状態から調べる</h2>
+      <p class="lead">症状・経過・施設での対応・受診の目安・利用再開のめやすをまとめています。</p>
+      <div class="bar-row">
+        <div class="find"><input type="search" id="condFind" placeholder="病名・症状・ふりがなで検索（例：ちゅうじえん、発疹、咳）"></div>
+      </div>
+      <div class="chips" id="catChips" style="margin-bottom:10px"></div>
+      <div class="chips" id="urgChips"></div>
+      <div class="hr"></div>
+      <div class="grid" id="condGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============== 緊急対応 ============== -->
+  <section id="v-emer" hidden>
+    <div class="notice">
+      <b>迷ったら119。</b> 通報をためらって失われる時間のほうが、はるかに危険です。
+      通報は「119番お願いします」と<b>人を指名して</b>頼みます。全員が動けるよう、平常時から役割分担表と実地訓練を。
+    </div>
+    <div class="panel pad">
+      <div style="display:flex;align-items:flex-start;gap:12px;flex-wrap:wrap">
+        <div style="flex:1;min-width:240px">
+          <h2 class="sec">緊急時の手順</h2>
+          <p class="lead">その場で開いて、上から順に。</p>
+        </div>
+        <button class="btn" data-go="poster" style="white-space:nowrap">🖨 壁貼りシートを作る</button>
+      </div>
+      <div id="emerList"></div>
+    </div>
+  </section>
+
+  <!-- ============== 壁貼りシート ============== -->
+  <section id="v-poster" hidden>
+    <div class="panel pad" id="posterCtl">
+      <h2 class="sec">壁貼りシート</h2>
+      <p class="lead">A4たて1枚に収まるシートです。職員室・活動室・送迎車に貼って使ってください。点線の欄は手書き用です。</p>
+      <div class="bar-row">
+        <select id="pPick" class="psel"></select>
+        <button class="btn" id="pPrint">🖨 印刷</button>
+        <button class="btn g" id="pCopy">文面をコピー</button>
+      </div>
+      <p class="lead" id="pHint" style="margin:0">
+        印刷が始まらないときは、ブラウザのメニュー（<b>Ctrl</b>＋<b>P</b> ／ Mac は <b>⌘</b>＋<b>P</b>）から印刷してください。
+        印刷ダイアログで「背景のグラフィック」を有効にすると色が出ます。
+      </p>
+    </div>
+    <div class="stage" id="pStage"></div>
+  </section>
+
+  <!-- ============== 基礎知識 ============== -->
+  <section id="v-basic" hidden>
+    <div class="panel pad">
+      <h2 class="sec">現場の基礎知識</h2>
+      <p class="lead">判断・記録・連絡・備え。職員会議や新人研修の資料としても使えます。</p>
+      <div id="basicList"></div>
+      <div class="hr"></div>
+      <h2 class="sec">参考にした資料</h2>
+      <p class="lead">基準は改定されます。運用の前に、必ず自治体の最新の通知と様式をご確認ください。</p>
+      <ul class="srcs" id="srcList"></ul>
+    </div>
+  </section>
+
+  <!-- ============== 観察記録 ============== -->
+  <section id="v-rec" hidden>
+    <div class="cols">
+      <div>
+        <div class="panel pad">
+          <h2 class="sec">観察記録をつくる</h2>
+          <p class="lead">医師が知りたいのは「いつから・どのくらい・どう変わったか」。埋めるだけで、受診と保護者連絡にそのまま使える文章になります。</p>
+          <div class="form f">
+            <div class="f2">
+              <div><label>お子さんの名前・イニシャル</label><input id="rName" placeholder="例：A・T"></div>
+              <div><label>気づいた日時</label><input id="rTime" type="datetime-local"></div>
+            </div>
+            <div><label>気づいたこと（見たままの行動で）</label>
+              <textarea id="rWhat" placeholder="例：14:20ごろから右耳をしきりに触り始めた。10分間に8回。活動に誘っても乗らず、床に伏せた。"></textarea></div>
+            <div class="f2">
+              <div><label>体温</label><input id="rTemp" placeholder="例：37.8℃（14:30）"></div>
+              <div><label>呼吸・顔色・意識</label><input id="rVital" placeholder="例：呼吸22回/分、顔色ふつう、呼びかけに応じる"></div>
+            </div>
+            <div class="f2">
+              <div><label>食事・水分</label><input id="rIntake" placeholder="例：昼食は半分、水分 計120ml"></div>
+              <div><label>排泄</label><input id="rToilet" placeholder="例：排尿 13:10 / 15:40、排便なし（3日目）"></div>
+            </div>
+            <div><label>ふだんとの違い</label>
+              <textarea id="rDiff" placeholder="例：ふだんは自分で靴を履くが、今日は座り込んだまま。発語が少ない。"></textarea></div>
+            <div><label>施設で行った対応と、その結果</label>
+              <textarea id="rCare" placeholder="例：別室で休ませ、耳のまわりを冷やした。15:10に少し落ち着いたが、15:40に再び耳を触り始めた。"></textarea></div>
+            <div><label>考えられる状態（「サインから探す」で選んだ候補）</label><input id="rCand" placeholder="例：急性中耳炎 など"></div>
+            <div style="display:flex;gap:9px;flex-wrap:wrap">
+              <button class="btn" id="rMake">記録文を作成</button>
+              <button class="btn g" id="rCopy">コピー</button>
+              <button class="btn g" id="rSave">この端末に保存</button>
+              <button class="btn g" id="rPrint">印刷（Ctrl＋P でも可）</button>
+              <button class="btn g" id="rReset">入力をクリア</button>
+            </div>
+            <div class="out" id="rOut">ここに記録文が表示されます。</div>
+          </div>
+        </div>
+      </div>
+      <div class="side">
+        <div class="panel pad">
+          <h2 class="sec">保存した記録</h2>
+          <p class="lead">この端末のブラウザにだけ保存されます（サーバーには送られません）。個人情報の扱いは事業所の規程に従ってください。</p>
+          <div id="recList"></div>
+          <div class="hr"></div>
+          <button class="btn d sm" id="rClearAll">保存をすべて削除</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- 詳細モーダル -->
+<div class="ov" id="ov"><div class="modal" id="modal"></div></div>
+
+<script src="data-conditions.js"></script>
+<script src="data-signs.js"></script>
+<script src="data-emergency.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
